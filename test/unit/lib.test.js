@@ -60,6 +60,10 @@ describe('denylist', () => {
   it('blocking commands are rejected even without the denylist', () => {
     assert.throws(() => checkCommand(toTokens('BLPOP', ['q', 0]), { denylist: false }), { code: 'COMMAND_BLOCKING' });
     assert.throws(() => checkCommand(toTokens(['XREADGROUP', 'GROUP', 'g', 'c', 'BLOCK', '0'])), { code: 'COMMAND_BLOCKING' });
+    for (const command of ['bzmove', 'blmovem']) {
+      assert.throws(() => checkCommand(toTokens(command), { denylist: false }), { code: 'COMMAND_BLOCKING' });
+      assert.throws(() => parseCommands([[command]], false), { code: 'COMMAND_BLOCKING' });
+    }
   });
 
   it('RDS-CMD-1 accepts string or token array and validates args', () => {

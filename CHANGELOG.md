@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-11-30
+
+- Update `@redkern/node-red-kit` to 1.4 and the pinned `ioredis` to 6.1.0.
+- Reject the blocking `BZMOVE` and `BLMOVEM` commands on shared connections.
+- Recover pending stream entries when Redis aborts a command after a connection closes.
+
 ## 1.0.1 - 2026-11-30
 
 Maintenance release to validate the refreshed npm Trusted Publishing (OIDC) configuration. No runtime behavior changes.

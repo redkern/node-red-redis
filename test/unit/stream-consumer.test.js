@@ -104,6 +104,27 @@ function setup({ reads = [], pending = [], claims = [], own, xclaimNull = false,
 }
 
 describe('StreamConsumer', () => {
+  it('recovers the PEL after a Redis AbortError without stopping the consumer', async () => {
+    const own = [];
+    const { consumer, emitted, run } = setup({
+      own,
+      reads: [[['s', [entry('2-0')]]]],
+      options: { autoClaim: false }
+    });
+    const read = consumer.blocking.xreadgroup;
+    let first = true;
+    consumer.blocking.xreadgroup = async (...args) => {
+      if (first) {
+        first = false;
+        own.push(['1-0', 1]);
+        throw Object.assign(new Error('Command aborted due to connection close'), { name: 'AbortError' });
+      }
+      return read(...args);
+    };
+    await run();
+    assert.deepEqual(emitted.map((delivery) => delivery.entries[0].id), ['1-0', '2-0']);
+  });
+
   it('RDS-STR-3 recovery walks the own PEL with a cursor and then switches to ">"', async () => {
     const { calls, emitted, run } = setup({
       own: [['1-0', 1], ['2-0', 1], ['3-0', 1]],

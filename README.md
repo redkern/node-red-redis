@@ -10,6 +10,8 @@ Production Redis palette for Node-RED: arbitrary commands, transactions, scans, 
 - Node-RED 4.1 or 5.x
 - Redis 6.2 or newer, or Valkey 7.2 or newer (Redis 7 recommended: `XAUTOCLAIM` reports deleted entries). Tested locally on Redis 7.0 and 8.0 and Valkey 7.2 and 8.1; CI also runs Redis 6.2.
 
+`ioredis` is pinned to 6.1.0 and updated in tested releases because its connection and cluster behavior affects delivery guarantees.
+
 ## Install
 
 ```sh

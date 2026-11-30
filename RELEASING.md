@@ -15,7 +15,7 @@ A Trusted Publisher can only be added to a package that already exists. For the 
 
 ## Release order
 
-1. `@redkern/node-red-kit@1.3.0` is already on npm; the lockfile resolves that registry artifact.
+1. Confirm the lockfile resolves the intended registry versions of `@redkern/node-red-kit` and `ioredis`.
 2. Confirm `package.json`, `package-lock.json` and `CHANGELOG.md` carry the same stable version and the changelog entry is dated (`## 1.0.0 - YYYY-MM-DD`).
 3. Push the reviewed commit to `main` and wait for CI: Node.js 22/24 x Node-RED 4.1/5, verify (generated editor, catalogs, help and icons up to date, lint, editor, requirement IDs, unit tests), pack check, Redis integration and the Flow Library validation (`node-red-dev validate`, gated by `scripts/check-scorecard.js`).
 4. Run the acceptance suites of spec section 9 against the release commit and keep their output with the release review: `npm run test:load`, `scripts/start-chaos-cluster.sh && npm run test:chaos`, `sudo -E npm run test:pods`, `npm run test:soak -- --minutes 15`.

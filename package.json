@@ -1,6 +1,6 @@
 {
   "name": "@redkern/node-red-redis",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Production Redis palette for Node-RED: commands, Pub/Sub, scans, transactions and Redis Streams consumer groups with at-least-once delivery, DLQ and backpressure",
   "keywords": [
     "node-red",
@@ -61,8 +61,8 @@
     "test:soak": "node --expose-gc --unhandled-rejections=strict scripts/soak-test.js"
   },
   "dependencies": {
-    "@redkern/node-red-kit": "^1.3.0",
-    "ioredis": "6.0.0"
+    "@redkern/node-red-kit": "^1.4.0",
+    "ioredis": "6.1.0"
   },
   "devDependencies": {
     "@yroshcha/node-red-contrib-redis-full": "^2.0.2",
