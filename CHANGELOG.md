@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-11-30
+
+Maintenance release to validate the refreshed npm Trusted Publishing (OIDC) configuration. No runtime behavior changes.
+
 ## 1.0.0 - 2026-11-21
 
 First production release of the palette that replaces `@yroshcha/node-red-contrib-redis-full`. Covers the full scope of the spec (alpha.1 to rc.1); the acceptance criteria of section 9, including the load tests, pass on Node.js 22 and 24 with Node-RED 4.1 and 5.

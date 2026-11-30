@@ -1,6 +1,6 @@
 {
   "name": "@redkern/node-red-redis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Production Redis palette for Node-RED: commands, Pub/Sub, scans, transactions and Redis Streams consumer groups with at-least-once delivery, DLQ and backpressure",
   "keywords": [
     "node-red",
